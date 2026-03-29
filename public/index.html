@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bağış ve Yardım Kampanyası Takip Sistemi</title>
+  <meta name="description" content="Aktif kampanyalara bağış yapın, yardım kampanyalarını takip edin.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <span class="navbar-logo">🤝</span>
+      <span class="brand-text-wrap">
+        <span class="navbar-title">BağışTakip</span>
+        <span class="navbar-subtitle">Yardım Kampanyası Sistemi</span>
+      </span>
+    </a>
+    <nav class="navbar-nav">
+      <a href="index.html" class="nav-link active">Kampanyalar</a>
+      <a href="admin/login.html" class="btn-admin">Admin Girişi</a>
+    </nav>
+  </div>
+</nav>
+
+
+<div class="hero">
+  <h1>Bağış Takip Sistemi</h1>
+  <p>Bağış ve yardım yaparak ihtiyaç sahiplerine ulaşmamıza destek olun.</p>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-number" id="statKampanya">—</div>
+      <div class="stat-label">Aktif Kampanya</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-number" id="statBagis">—</div>
+      <div class="stat-label">Toplam Bağış</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-number" id="statBagisci">—</div>
+      <div class="stat-label">Bağışçı Sayısı</div>
+    </div>
+  </div>
+</div>
+
+
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Kampanyalar</h2>
+    <span id="kampanyaSayac" style="color:var(--text-muted);font-size:0.85rem;"></span>
+  </div>
+  <div class="campaigns-grid" id="kampanyalarGrid">
+    
+    <div class="skeleton-card">
+      <div class="skeleton-line short"></div>
+      <div class="skeleton-line medium"></div>
+      <div class="skeleton-line"></div>
+      <div class="skeleton-bar"></div>
+    </div>
+    <div class="skeleton-card">
+      <div class="skeleton-line short"></div>
+      <div class="skeleton-line medium"></div>
+      <div class="skeleton-line"></div>
+      <div class="skeleton-bar"></div>
+    </div>
+    <div class="skeleton-card">
+      <div class="skeleton-line short"></div>
+      <div class="skeleton-line medium"></div>
+      <div class="skeleton-line"></div>
+      <div class="skeleton-bar"></div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <p>© 2025 <span>BağışTakip</span> — Bağış ve Yardım Kampanyası Takip Sistemi</p>
+  <p style="margin-top:4px;">Geliştirici: <span>Mustafa Enes Elbüz</span></p>
+</footer>
+
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
+bütün index.html kodum bu doğru mu değil mi kontrol et ve senin verdiğin kodla birleştir

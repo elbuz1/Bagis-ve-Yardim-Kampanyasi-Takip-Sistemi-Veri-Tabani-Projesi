@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bağış Yap — BağışTakip</title>
+  <meta name="description" content="Kampanyaya bağış yapın, fark yaratın.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo">🤝</div>
+      <div>
+        <span class="navbar-title">BağışTakip</span>
+        <span class="navbar-subtitle">Yardım Kampanyası Sistemi</span>
+      </div>
+    </a>
+    <nav class="navbar-nav">
+      <a href="index.html" class="nav-link">← Kampanyalara Dön</a>
+    </nav>
+  </div>
+</nav>
+
+<div class="form-page">
+  <div class="form-card">
+    <div class="form-header">
+      <h2 id="formBaslik">💚 Bağış Yap</h2>
+      <p class="form-subtext" id="formSubText">Bilgilerinizi doldurarak bağışınızı gerçekleştirin.</p>
+    </div>
+
+    <div class="campaign-info-box" id="kampanyaInfoBox" style="display:none;">
+      <h3 id="kampanyaAd">—</h3>
+      <div class="campaign-info-mini">
+        <div class="mini-stat">
+          <span class="mini-stat-val" id="infoToplanan">—</span>
+          <span class="mini-stat-lbl">Toplanan</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-stat-val" id="infoHedef">—</span>
+          <span class="mini-stat-lbl">Hedef</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-stat-val" id="infoYuzde">—</span>
+          <span class="mini-stat-lbl">Tamamlandı</span>
+        </div>
+      </div>
+      <div class="mini-progress-bar">
+        <div class="mini-progress-fill" id="miniProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <form id="bagisForm">
+      <div class="form-group form-row">
+        <div>
+          <label class="form-label" for="bagisAd">Ad *</label>
+          <input type="text" id="bagisAd" class="form-input" placeholder="Adınız" required maxlength="50" autocomplete="given-name">
+        </div>
+        <div>
+          <label class="form-label" for="bagisSoyad">Soyad *</label>
+          <input type="text" id="bagisSoyad" class="form-input" placeholder="Soyadınız" required maxlength="50" autocomplete="family-name">
+        </div>
+      </div>
+
+      <div class="form-group form-row">
+        <div>
+          <label class="form-label" for="bagisEmail">E-posta</label>
+          <input type="email" id="bagisEmail" class="form-input" placeholder="ornek@gmail.com" maxlength="100" autocomplete="email">
+        </div>
+        <div>
+          <label class="form-label" for="bagisTel">Telefon</label>
+          <input type="tel" id="bagisTel" class="form-input" placeholder="05xx xxx xx xx" maxlength="11" autocomplete="tel" pattern="[0-9]{11}">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="bagisMiktar">Bağış Miktarı *</label>
+        <div class="miktar-group">
+          <input type="number" id="bagisMiktar" class="form-input" placeholder="0" min="1" step="1" required>
+          <select id="bagisBirim" class="form-select">
+            <option value="1">₺ TRY</option>
+            <option value="2">$ USD</option>
+            <option value="3">€ EUR</option>
+          </select>
+        </div>
+        <div class="quick-amounts" id="quickAmounts">
+          <button type="button" class="quick-btn" data-amount="100">100</button>
+          <button type="button" class="quick-btn" data-amount="1000">1.000</button>
+          <button type="button" class="quick-btn" data-amount="5000">5.000</button>
+          <button type="button" class="quick-btn" data-amount="10000">10.000</button>
+        </div>
+      </div>
+
+      <div class="form-group" id="kampanyaSecimGrup" style="display:none;">
+        <label class="form-label" for="bagisKampanya">Kampanya *</label>
+        <select id="bagisKampanya" class="form-select" required>
+          <option value="">— Kampanya Seçin —</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="bagisNot">Not <span style="color:var(--text-muted);font-size:0.75rem;">(İsteğe bağlı)</span></label>
+        <textarea id="bagisNot" class="form-textarea" placeholder="Kampanyaya bir not bırakmak ister misiniz?" maxlength="250" rows="3"></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submitBtn">
+        <span id="submitText">💚 Bağışımı Gönder</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 <span>BağışTakip</span> — Bağış ve Yardım Kampanyası Takip Sistemi</p>
+</footer>
+
+
+<div id="odemeModal" class="modal-overlay" style="display: none;">
+  <div class="modal-content modal-payment">
+
+
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-lock-icon">🔒</div>
+        <div>
+          <h3 class="modal-title">Güvenli Ödeme</h3>
+          <span class="modal-subtitle">3D Secure ile korumalı</span>
+        </div>
+      </div>
+      <button type="button" class="close-btn" onclick="odemeKapat()">×</button>
+    </div>
+
+    <div class="modal-body" id="odemeFormAlan">
+      <div class="payment-layout">
+
+
+        <div class="payment-form-col">
+
+
+          <div class="pm-field">
+            <label class="pm-label">Kart Üzerindeki İsim</label>
+            <input type="text" id="kartIsim" class="pm-input" placeholder="AD SOYAD" autocomplete="cc-name" maxlength="26">
+          </div>
+
+          <div class="pm-field">
+            <label class="pm-label">Kart Numarası</label>
+            <div class="pm-card-no-wrap">
+              <input type="text" maxlength="19" id="kartNo" class="pm-input pm-input-mono" placeholder="•••• •••• •••• ••••" autocomplete="cc-number">
+              <span class="pm-card-brand" id="cardBrandIcon">💳</span>
+            </div>
+            <span id="hataKartNo" class="pm-error" style="display:none;">Geçersiz kart numarası. 16 hane olmalıdır.</span>
+          </div>
+
+
+          <div class="pm-row">
+            <div class="pm-field">
+              <label class="pm-label" style="font-size:0.62rem;">Son Kullanma Ay</label>
+              <select id="kartAy" class="pm-input pm-select"></select>
+            </div>
+            <div class="pm-field">
+              <label class="pm-label">Yıl</label>
+              <select id="kartYil" class="pm-input pm-select"></select>
+            </div>
+            <div class="pm-field">
+              <label class="pm-label">CVV</label>
+              <input type="text" maxlength="3" id="kartCVV" class="pm-input pm-input-mono" placeholder="•••" autocomplete="cc-csc">
+              <span id="hataCVV" class="pm-error" style="display:none;">Eksik CVV</span>
+            </div>
+          </div>
+
+
+          <button type="button" class="btn-pay" id="btnOdemeOnayla">
+            <span class="btn-pay-lock">🔐</span>
+            <span>Ödemeyi Tamamla</span>
+            <span class="btn-pay-amount" id="btnPayAmount"></span>
+          </button>
+
+          <p class="pm-secure-note">
+            🛡️ 256-bit SSL şifrelemesi &nbsp;·&nbsp; Kart bilgileriniz güvende
+          </p>
+        </div>
+
+        <div class="payment-card-col">
+          <div class="card-preview" id="cardPreview">
+
+            <div class="card-top-row">
+              <div class="card-chip">
+                <div class="card-chip-inner"></div>
+              </div>
+              <div class="card-network" id="cardNetwork">
+                <span class="card-circle card-circle-left"></span>
+                <span class="card-circle card-circle-right"></span>
+              </div>
+            </div>
+
+
+            <div class="card-number-display" id="cardNumberDisplay">
+              <span class="card-num-group" id="cng1">••••</span>
+              <span class="card-num-group" id="cng2">••••</span>
+              <span class="card-num-group" id="cng3">••••</span>
+              <span class="card-num-group" id="cng4">••••</span>
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="card-holder-col">
+                <span class="card-field-label">Kart Sahibi</span>
+                <span class="card-holder-name" id="cardHolderDisplay">AD SOYAD</span>
+              </div>
+              <div class="card-expiry-col">
+                <span class="card-field-label">Son Kullanma</span>
+                <span class="card-expiry-val" id="cardExpiryDisplay">••/••</span>
+              </div>
+            </div>
+
+
+            <div class="card-cvv-strip" id="cardCvvStrip" style="display:none;">
+              <div class="card-mag-strip"></div>
+              <div class="card-cvv-box">
+                <span class="card-cvv-label">CVV</span>
+                <span class="card-cvv-val" id="cardCvvDisplay">•••</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-amount-row">
+            <span class="card-amount-label">Ödenecek Tutar</span>
+            <span class="card-amount-value" id="cardAmountBadge">₺ 0</span>
+          </div>
+
+
+          <div class="card-security-badges">
+            <span class="sec-badge">🏦 3D Secure</span>
+            <span class="sec-badge">🔒 SSL</span>
+            <span class="sec-badge">✅ PCI DSS</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="modal-body" id="odemeYukleniyor" style="display: none; text-align: center; padding: 40px 2rem;">
+      <div class="spinner"></div>
+      <h4 style="margin-top: 18px; color: var(--accent-purple); font-family:'Space Grotesk',sans-serif;">Ödeme işleniyor...</h4>
+      <p style="color: var(--text-muted); font-size: 13px; margin-top: 8px;">Lütfen sayfayı kapatmayın.</p>
+    </div>
+
+
+    <div class="modal-body dekont-screen" id="odemeBasarili" style="display:none;">
+      <div class="dekont-success-icon">✅</div>
+      <h3 class="dekont-title">Ödemeniz Başarıyla Alındı!</h3>
+      <p class="dekont-subtitle">Bağışınız için teşekkür ederiz.</p>
+
+      <div class="dekont-card">
+        <div class="dekont-header">
+          <div class="dekont-logo">🤝</div>
+          <div>
+            <div class="dekont-brand">BağışTakip</div>
+            <div class="dekont-doc-title">Bağış Dekontu</div>
+          </div>
+          <div class="dekont-ref" id="dekontRef">—</div>
+        </div>
+        <div class="dekont-divider"></div>
+        <div class="dekont-rows">
+          <div class="dekont-row">
+            <span class="dekont-lbl">Ad Soyad</span>
+            <span class="dekont-val" id="dekontAdSoyad">—</span>
+          </div>
+          <div class="dekont-row">
+            <span class="dekont-lbl">Kampanya</span>
+            <span class="dekont-val" id="dekontKampanya">—</span>
+          </div>
+          <div class="dekont-row">
+            <span class="dekont-lbl">İşlem Tarihi</span>
+            <span class="dekont-val" id="dekontTarih">—</span>
+          </div>
+          <div class="dekont-row">
+            <span class="dekont-lbl">Kart No</span>
+            <span class="dekont-val" id="dekontKartNo">—</span>
+          </div>
+          <div class="dekont-row dekont-row-total">
+            <span class="dekont-lbl">Bağış Tutarı</span>
+            <span class="dekont-val dekont-total" id="dekontMiktar">—</span>
+          </div>
+          <div class="dekont-row">
+            <span class="dekont-lbl">İşlem Durumu</span>
+            <span class="dekont-val dekont-status">✅ Başarılı</span>
+          </div>
+        </div>
+        <div class="dekont-divider"></div>
+        <p class="dekont-note">Bu dekont, bağışınızın alındığını belgeleyen resmi kayıttır.</p>
+      </div>
+
+      <button class="btn-dekont-home" onclick="window.location.href='index.html'">
+        🏠 Ana Sayfaya Dön
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+(function() {
+
+  function byId(id) { return document.getElementById(id); }
+
+  var kartNoEl = byId('kartNo');
+  if (kartNoEl) {
+    kartNoEl.addEventListener('input', function() {
+   
+      var raw = this.value.replace(/\D/g, '').slice(0, 16);
+      this.value = raw.replace(/(.{4})/g, '$1 ').trim();
+      var groups = (raw + '________________').slice(0, 16).match(/.{4}/g);
+      ['cng1','cng2','cng3','cng4'].forEach(function(id, i) {
+        var grp = groups[i];
+ 
+        var typed = raw.slice(i*4, i*4+4);
+        var display = (typed + '••••').slice(0, 4);
+        byId(id).textContent = display.replace(/(\d)/g, '$1');
+        byId(id).textContent = typed.padEnd(4,'•').slice(0,4);
+      });
+     
+      var brand = byId('cardNetwork');
+      var bIcon = byId('cardBrandIcon');
+      var firstTwo = parseInt(raw.slice(0,2));
+      if (raw[0] === '4') {
+        brand.dataset.brand = 'visa'; bIcon.textContent = '💳';
+      } else if (firstTwo >= 51 && firstTwo <= 55) {
+        brand.dataset.brand = 'mc'; bIcon.textContent = '💳';
+      } else if (raw.slice(0,4) === '6011' || raw[0] === '6') {
+        brand.dataset.brand = 'tr'; bIcon.textContent = '💳';
+      } else {
+        brand.dataset.brand = ''; bIcon.textContent = '💳';
+      }
+    });
+  }
+
+ 
+  var kartIsimEl = byId('kartIsim');
+  if (kartIsimEl) {
+    kartIsimEl.addEventListener('input', function() {
+      var val = this.value.toUpperCase().slice(0,26) || 'AD SOYAD';
+      byId('cardHolderDisplay').textContent = val;
+    });
+  }
+
+
+  function updateExpiry() {
+    var ay = byId('kartAy');
+    var yil = byId('kartYil');
+    if (!ay || !yil) return;
+    var ayVal = ay.value ? ay.value.padStart(2,'0') : '••';
+    var yilVal = yil.value ? String(yil.value).slice(-2) : '••';
+    byId('cardExpiryDisplay').textContent = ayVal + '/' + yilVal;
+  }
+  var ayEl = byId('kartAy');
+  var yilEl = byId('kartYil');
+  if (ayEl) ayEl.addEventListener('change', updateExpiry);
+  if (yilEl) yilEl.addEventListener('change', updateExpiry);
+
+ 
+  var cvvEl = byId('kartCVV');
+  if (cvvEl) {
+    cvvEl.addEventListener('focus', function() {
+      byId('cardCvvStrip').style.display = 'flex';
+    });
+    cvvEl.addEventListener('blur', function() {
+      byId('cardCvvStrip').style.display = 'none';
+    });
+    cvvEl.addEventListener('input', function() {
+      var val = this.value.replace(/\D/g,'').slice(0,3);
+      this.value = val;
+      byId('cardCvvDisplay').textContent = '•'.repeat(val.length).padEnd(3,'•');
+    });
+  }
+
+  function syncAmount() {
+    var miktarEl = byId('bagisMiktar');
+    var birimEl = byId('bagisBirim');
+    var badgeEl = byId('cardAmountBadge');
+    var btnAmountEl = byId('btnPayAmount');
+    if (!miktarEl || !badgeEl) return;
+    var val = parseFloat(miktarEl.value) || 0;
+  
+    var sembol = '₺';
+    if (birimEl && birimEl.selectedOptions && birimEl.selectedOptions[0]) {
+      sembol = birimEl.selectedOptions[0].text.split(' ')[0];
+    }
+    var fmt = val > 0 ? sembol + ' ' + val.toLocaleString('tr-TR') : sembol + ' 0';
+    badgeEl.textContent = fmt;
+    if (btnAmountEl) btnAmountEl.textContent = val > 0 ? fmt : '';
+  }
+
+
+  var miktarEl = byId('bagisMiktar');
+  if (miktarEl) miktarEl.addEventListener('input', syncAmount);
+
+ 
+  var modalEl = byId('odemeModal');
+  if (modalEl) {
+    var obs = new MutationObserver(function(muts) {
+      muts.forEach(function(m) {
+        if (m.attributeName === 'style' && modalEl.style.display !== 'none') {
+          syncAmount();
+          updateExpiry();
+        }
+      });
+    });
+    obs.observe(modalEl, { attributes: true });
+  }
+})();
+</script>
+
+<script src="db.js"></script>
+<script src="bagis.js"></script>
+</body>
+</html>

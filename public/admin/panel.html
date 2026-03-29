@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — BağışTakip</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="admin-layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <a href="../index.html" class="sidebar-logo">
+        <div class="sidebar-icon">🛡️</div>
+        <div>
+          <div class="sidebar-name">BağışTakip</div>
+          <span class="sidebar-role" id="sidebarAdminName">Admin</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="sidebar-link active" data-page="dashboard" id="navDashboard">
+        Kontrol Paneli
+      </button>
+      <button class="sidebar-link" data-page="kampanyalar" id="navKampanyalar">
+        Kampanyalar
+      </button>
+      <button class="sidebar-link" data-page="bagislar" id="navBagislar">
+        Bağışlar
+      </button>
+      <button class="sidebar-link" data-page="bagiscilar" id="navBagiscilar">
+        Bağışçılar
+      </button>
+      <button class="sidebar-link" data-page="raporlar" id="navRaporlar">
+        Rapor
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="../index.html" class="sidebar-link" style="margin-bottom:4px;">
+        Siteye Git
+      </a>
+      <button class="sidebar-link danger" id="btnCikis">
+        Çıkış Yap
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <section class="page-section active" id="pageDashboard">
+      <div class="page-header">
+        <h1>Kontrol Paneli</h1>
+        <p>Sistemin genel durumuna genel bakış</p>
+      </div>
+
+      <div class="stats-row" id="statsRow">
+        </div>
+
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <span class="panel-card-title">Son Bağışlar</span>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th><th>Bağışçı</th><th>Kampanya</th><th>Miktar</th><th>Tarih</th>
+              </tr>
+            </thead>
+            <tbody id="tblSonBagislar">
+              <tr class="empty-row"><td colspan="5">Yükleniyor…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <span class="panel-card-title">Kampanya Durumları</span>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Kampanya</th><th>Hedef</th><th>Toplanan</th><th>İlerleme</th><th>Durum</th></tr>
+            </thead>
+            <tbody id="tblKampanyaDurumlar">
+              <tr class="empty-row"><td colspan="5">Yükleniyor…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="pageKampanyalar">
+      <div class="page-header">
+        <h1>🎯 Kampanyalar</h1>
+        <p>Yardım kampanyalarını yönetin</p>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <span class="panel-card-title">➕ Yeni Kampanya Ekle</span>
+        </div>
+        <div class="panel-alert success" id="kampanyaAlertBasari">✅ Kampanya başarıyla eklendi!</div>
+        <div class="panel-alert error"   id="kampanyaAlertHata"></div>
+
+        <form id="yeniKampanyaForm">
+          <div class="a-form-grid">
+            <div class="a-form-group full">
+              <label class="a-label" for="kBaslik">Başlık *</label>
+              <input type="text" id="kBaslik" class="a-input" placeholder="Kampanya başlığı" required maxlength="150">
+            </div>
+            <div class="a-form-group full">
+              <label class="a-label" for="kAciklama">Açıklama</label>
+              <textarea id="kAciklama" class="a-textarea" placeholder="Kampanya açıklaması…"></textarea>
+            </div>
+            <div class="a-form-group">
+              <label class="a-label" for="kHedef">Hedef Miktar (₺) *</label>
+              <input type="number" id="kHedef" class="a-input" placeholder="50000" min="1" required>
+            </div>
+            <div class="a-form-group" style="display:flex; align-items:flex-end;">
+              <button type="submit" class="btn btn-primary" style="width:100%; height:45px;">➕ Kampanya Ekle</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <span class="panel-card-title">📋 Tüm Kampanyalar</span>
+          <button class="btn btn-ghost btn-sm" id="btnKampanyaYenile">🔄 Yenile</button>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>#</th><th>Başlık</th><th>Hedef</th><th>Toplanan</th><th>İlerleme</th><th>Durum</th><th>İşlem</th></tr>
+            </thead>
+            <tbody id="tblKampanyaList">
+              <tr class="empty-row"><td colspan="7">Yükleniyor…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="pageBagislar">
+      <div class="page-header">
+        <h1>💚 Tüm Bağışlar</h1>
+        <p>Bağış detay raporu</p>
+      </div>
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <span class="panel-card-title">📊 Bağış Listesi</span>
+          <button class="btn btn-ghost btn-sm" id="btnBagisYenile">🔄 Yenile</button>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>#</th><th>Bağışçı</th><th>Kampanya</th><th>Miktar</th><th>Para Birimi</th><th>Not</th><th>Tarih</th></tr>
+            </thead>
+            <tbody id="tblBagislar">
+              <tr class="empty-row"><td colspan="7">Yükleniyor…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="pageBagiscilar">
+      <div class="page-header">
+        <h1>👥 Bağışçılar</h1>
+        <p>Kayıtlı bağışçı listesi</p>
+      </div>
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <span class="panel-card-title">👤 Bağışçı Listesi</span>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>#</th><th>Ad Soyad</th><th>E-posta</th><th>Kayıt Tarihi</th><th>Toplam Bağış</th></tr>
+            </thead>
+            <tbody id="tblBagiscilar">
+              <tr class="empty-row"><td colspan="5">Yükleniyor…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="pageRaporlar">
+      <div class="page-header">
+        <h1>Rapor</h1>
+        <p>Kampanya bazlı bağış analizi</p>
+      </div>
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <span class="panel-card-title">Toplam Yardım Bağışları</span>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Kampanya</th><th>Hedef</th><th>Toplanan</th><th>%</th><th>Bağış Sayısı</th><th>Durum</th></tr>
+            </thead>
+            <tbody id="tblRaporlar">
+              <tr class="empty-row"><td colspan="6">Yükleniyor…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="../db.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

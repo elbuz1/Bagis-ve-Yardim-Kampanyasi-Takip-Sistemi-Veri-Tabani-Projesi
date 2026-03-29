@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Girişi — BağışTakip</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-icon">🔐</div>
+    <h1 class="login-title">Admin Girişi</h1>
+    <p class="login-sub">BağışTakip yönetim paneline hoş geldiniz</p>
+
+    <form id="loginForm" novalidate>
+      <div class="login-group">
+        <label class="login-label" for="loginEmail">E-posta</label>
+        <input type="email" id="loginEmail" class="login-input"
+               placeholder="elbuz@bagis.com" autocomplete="email" required>
+      </div>
+      <div class="login-group">
+        <label class="login-label" for="loginSifre">Şifre</label>
+        <input type="password" id="loginSifre" class="login-input"
+               placeholder="••••••••" autocomplete="current-password" required>
+      </div>
+      <div class="login-err" id="loginErr">❌ E-posta veya şifre hatalı.</div>
+      <button type="submit" class="login-btn">Giriş Yap →</button>
+    </form>
+
+    <a href="../index.html" class="login-back">← Ana Sayfaya Dön</a>
+  </div>
+</div>
+
+<script>
+  // Zaten login ise panele yönlendir
+  if (sessionStorage.getItem('bagisAdmin')) {
+    window.location.href = 'panel.html';
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    const sifre = document.getElementById('loginSifre').value;
+    const errEl = document.getElementById('loginErr');
+
+    try {
+      // Gerçek sunucuya (Node.js -> SQL Server) giriş isteği atıyoruz
+      const response = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ Email: email, Sifre: sifre })
+      });
+      
+      const data = await response.json();
+
+      if (data.success) {
+        // Giriş başarılıysa bilgileri tarayıcıya kaydet ve panele geç
+        sessionStorage.setItem('bagisAdmin', JSON.stringify(data.admin));
+        window.location.href = 'panel.html';
+      } else {
+        errEl.textContent = '❌ ' + (data.error || 'E-posta veya şifre hatalı.');
+        errEl.classList.add('show');
+        setTimeout(() => errEl.classList.remove('show'), 4000);
+      }
+    } catch (err) {
+      errEl.textContent = '❌ Sunucuya bağlanılamadı.';
+      errEl.classList.add('show');
+      setTimeout(() => errEl.classList.remove('show'), 4000);
+    }
+  });
+</script>
+</body>
+</html>
